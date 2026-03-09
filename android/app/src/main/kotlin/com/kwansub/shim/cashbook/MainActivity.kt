@@ -1,4 +1,4 @@
-package com.example.piggybank
+package com.kwansub.shim.cashbook
 
 import androidx.annotation.NonNull;
 import io.flutter.embedding.android.FlutterFragmentActivity

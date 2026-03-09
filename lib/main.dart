@@ -141,7 +141,7 @@ class AppCore extends StatelessWidget {
       theme: lightTheme,
       darkTheme: darkTheme,
       themeMode: themeMode,
-      title: "Oinkoin",
+      title: "Kwan Cashbook",
       home: Shell(),
     );
   }

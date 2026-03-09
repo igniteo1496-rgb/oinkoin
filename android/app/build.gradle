@@ -23,6 +23,7 @@ if (flutterVersionName == null) {
 }
 
 android {
+    def hasReleaseKeystore = false
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -45,7 +46,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "com.github.emavgl.piggybank"
+        applicationId "com.kwansub.shim.cashbook"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion 35
         versionCode flutterVersionCode.toInteger()
@@ -62,17 +63,21 @@ android {
                     keystoreProperties.load(reader)
                 }
             }
-
-            keyAlias keystoreProperties['keyAlias']
-            keyPassword keystoreProperties['keyPassword']
-            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : file(System.env.X_KEYSTORE_PATH)
-            storePassword keystoreProperties['storePassword']
+            def storePath = keystoreProperties['storeFile'] ?: System.env.X_KEYSTORE_PATH
+            hasReleaseKeystore = !!storePath
+            if (hasReleaseKeystore) {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile file(storePath)
+                storePassword keystoreProperties['storePassword']
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            // Allow local personal builds without a dedicated release keystore.
+            signingConfig hasReleaseKeystore ? signingConfigs.release : signingConfigs.debug
         }
     }
 
@@ -81,31 +86,31 @@ android {
         dev {
             dimension "oinkoin"
             applicationIdSuffix ".dev.pro"
-            resValue "string", "app_name", "Oinkoin Debug"
+            resValue "string", "app_name", "Kwan Cashbook Debug"
         }
         free {
             dimension "oinkoin"
             applicationIdSuffix ""
-            resValue "string", "app_name", "Oinkoin"
+            resValue "string", "app_name", "Kwan Cashbook"
         }
         pro {
             dimension "oinkoin"
-            applicationId "com.github.emavgl.piggybankpro"
-            resValue "string", "app_name", "Oinkoin Pro"
+            applicationId "com.kwansub.shim.cashbook.pro"
+            resValue "string", "app_name", "Kwan Cashbook Pro"
         }
         alpha {
             dimension "oinkoin"
-            applicationId "com.github.emavgl.piggybank.alpha.pro"
-            resValue "string", "app_name", "Oinkoin Alpha"
+            applicationId "com.kwansub.shim.cashbook.alpha.pro"
+            resValue "string", "app_name", "Kwan Cashbook Alpha"
         }
         fdroid {
             dimension "oinkoin"
-            applicationId "com.github.emavgl.piggybankpro"
-            resValue "string", "app_name", "Oinkoin"
+            applicationId "com.kwansub.shim.cashbook.pro"
+            resValue "string", "app_name", "Kwan Cashbook"
         }
     }
 
-    namespace 'com.example.piggybank' // MainActivity package namespace
+    namespace 'com.kwansub.shim.cashbook' // MainActivity package namespace
 }
 
 flutter {
@@ -131,5 +136,3 @@ android.applicationVariants.all { variant ->
         }
     }
 }
-
-
